@@ -12,6 +12,7 @@ faites les mise a jour de Ubuntu et installer bind
 > apt-get install bind9
 > apt-get install dnsutils
 
-mettez vos fichier de config dans le dossier du vps /dns/conf
+mettez les fichier de config du dns dans le dossier du vps /dns/conf
 
+pour ma par  j'ai mis  named.conf, named.conf.local , db.wt14.ephec-ti.be
 
