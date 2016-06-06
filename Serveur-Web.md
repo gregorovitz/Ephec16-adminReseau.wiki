@@ -29,10 +29,10 @@ créer le dans le dossier myDockerfile
      COPY mes-sites/ /var/www/  //on copie les fichier et dossier se trouvant dans mes-sites sur le container 
      COPY configuration/ /etc/apache2/sites-avaible/  //on copy les fichier se trouvant dans configuration sur le container  
      sudo chmod -R 755 /var/www   //on modifie les droits d'accès au dossier contenant les sites
-     RUN sudo a2ensite wt14.ephec-ti.be.conf  
-     RUN sudo a2ensite b2b.ephec-ti.be.conf
-     RUN sudo service apache2 restart
-
+     RUN sudo a2ensite wt14.ephec-ti.be.conf  //active le site
+     RUN sudo a2ensite b2b.ephec-ti.be.conf   //active le site
+     RUN sudo service apache2 restart  //restart apache pour mettre à jour la config
+  
 ### Lancer le dockerfile du serveur apache
 
 >sudo docker run -it -p 80:80 -d --name my-running-app my-apache2
