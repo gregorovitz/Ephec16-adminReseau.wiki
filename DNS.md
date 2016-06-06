@@ -22,9 +22,10 @@ le fichier named.conf contient seulement un lien vers le fichier named.conf.loca
 > include "/etc/bind/named.conf.local";
 
  ##named.conf.local
- > zone " wt14.ephec-ti.be" IN{
-    Type master;// utiliser pour dire que le dns est un dns maitre
-    file "/etc/bind/db.wt14.ephec-ti.be";// lien vers le fichier de zone>
+
+       zone " wt14.ephec-ti.be" IN{
+       Type master;// utiliser pour dire que le dns est un dns maitre
+       file "/etc/bind/db.wt14.ephec-ti.be";// lien vers le fichier de zone
 
 ##
 
