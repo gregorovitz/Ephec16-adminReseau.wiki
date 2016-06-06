@@ -28,6 +28,9 @@ le fichier named.conf contient seulement un lien vers le fichier named.conf.loca
        file "/etc/bind/db.wt14.ephec-ti.be";// lien vers le fichier de zone
 
 ## db.wt14.ephec-t.be
+
+le fichier db.wt14.ephec-ti.be contient le fichier de zone du dns
+
       ; BIND data file for local loopback interface 
       ; 
       $TTL    604800 
