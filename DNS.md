@@ -15,13 +15,14 @@ faites les mise a jour de Ubuntu et installer bind
 mettez les fichier de config du dns dans le dossier du vps /dns/conf
 
 pour ma par  j'ai mis  named.conf, named.conf.local , db.wt14.ephec-ti.be
- ## named.conf
+ 
+## named.conf
 
 le fichier named.conf contient seulement un lien vers le fichier named.conf.local
 
 > include "/etc/bind/named.conf.local";
 
- ##named.conf.local
+## named.conf.local
 
        zone " wt14.ephec-ti.be" IN{
        Type master;// utiliser pour dire que le dns est un dns maitre
