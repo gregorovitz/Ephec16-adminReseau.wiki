@@ -1,4 +1,57 @@
+
+
 # Apache
 
 pour la création de notre serveur web Apache nous avons utilisé un dockerfile
+
+## Dockerfile
+
+     FROM ubuntu:14.04
+     EXPOSE 80
+     RUN apt-get update && apt-get install apache2 -y //fait les update de Ubuntu et installe apache
+     CMD /usr/sbin/apache2ctl -D FOREGROUND
+     COPY mes-sites/ /var/www/
+     COPY configuration/ /etc/apache2/sites-avaible/
+     sudo chmod -R 755 /var/www
+     RUN sudo a2ensite wt14.ephec-ti.be.conf
+     RUN sudo a2ensite b2b.ephec-ti.be.conf
+     RUN sudo service apache2 restart
+
+### Lancer le dockerfile du serveur apache
+
+>sudo docker run -it -p 80:80 -d --name my-running-app my-apache2
+
+***
+
+### Créer le dockerfile du serveur apache 
+
+>sudo docker build -t my-apache2 .  
+
+***
+## Configuration Apache
+
+### serveur WWW.wt14.ephec-ti.be
+
+    <VirtualHost *:80>
+         ServerAdmin Scuflaire.Thomas@live.be
+         ServerName b2b.wt14.ephec-ti.be
+         ServerAlias www.b2b.wt14.ephec-ti.be
+         DocumentRoot /var/www/b2b.ephec-ti.be/public_html
+         ErrorLog ${APACHE_LOG_DIR}/error.log
+         CustomLog ${APACHE_LOG_DIR}/access.log combined
+    </VirtualHost>
+
+### Serveur b2b.wt14.ephec-ti.be
+
+    <VirtualHost *:80>
+         ServerAdmin Scuflaire.Thomas@live.be
+         ServerName wt14.ephec-ti.be
+         ServerAlias www.wt14.ephec-ti.be
+         DocumentRoot /var/www/wt14.ephec-ti.be/public_html
+         ErrorLog ${APACHE_LOG_DIR}/error.log
+         CustomLog ${APACHE_LOG_DIR}/access.log combined
+    </VirtualHost>
+
+
+
 
