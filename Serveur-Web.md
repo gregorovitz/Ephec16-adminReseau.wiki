@@ -48,7 +48,7 @@ créer le dans le dossier myDockerfile
 
 fichier a placer dans le dossier configuration 
 
-### serveur WWW.wt14.ephec-ti.be
+### serveur b2b.wt14.ephec-ti.be
 
     <VirtualHost *:80>
          ServerAdmin Scuflaire.Thomas@live.be
@@ -59,7 +59,7 @@ fichier a placer dans le dossier configuration
          CustomLog ${APACHE_LOG_DIR}/access.log combined
     </VirtualHost>
 
-### Serveur b2b.wt14.ephec-ti.be
+### Serveur www.wt14.ephec-ti.be
 
     <VirtualHost *:80>
          ServerAdmin Scuflaire.Thomas@live.be //adresse mail du server admin
