@@ -2,18 +2,34 @@
 
 # Apache
 
-pour la création de notre serveur web Apache nous avons utilisé un dockerfile
+pour la création de notre serveur web Apache nous avons utilisé un dockerfile 
+
+premièrement créer la hiérarchie suivante pour notre cas:
+    
+      myDockerfile
+          mes-sites
+                wt14.ephec-ti.be
+                     public_html
+                b2b.ephec-ti.be
+                     public_html
+                intranet.ephec-ti.be
+                     public_html
+
+              
+          configuration
 
 ## Dockerfile
+
+créer le dans le dossier myDockerfile
 
      FROM ubuntu:14.04
      EXPOSE 80
      RUN apt-get update && apt-get install apache2 -y //fait les update de Ubuntu et installe apache
      CMD /usr/sbin/apache2ctl -D FOREGROUND
-     COPY mes-sites/ /var/www/
-     COPY configuration/ /etc/apache2/sites-avaible/  //on copy les fichier se trouvant dans configuration sur le serveur
-     sudo chmod -R 755 /var/www
-     RUN sudo a2ensite wt14.ephec-ti.be.conf
+     COPY mes-sites/ /var/www/  //on copie les fichier et dossier se trouvant dans mes-sites sur le container 
+     COPY configuration/ /etc/apache2/sites-avaible/  //on copy les fichier se trouvant dans configuration sur le container  
+     sudo chmod -R 755 /var/www   //on modifie les droits d'accès au dossier contenant les sites
+     RUN sudo a2ensite wt14.ephec-ti.be.conf  
      RUN sudo a2ensite b2b.ephec-ti.be.conf
      RUN sudo service apache2 restart
 
