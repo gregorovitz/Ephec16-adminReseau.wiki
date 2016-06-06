@@ -11,7 +11,7 @@ pour la création de notre serveur web Apache nous avons utilisé un dockerfile
      RUN apt-get update && apt-get install apache2 -y //fait les update de Ubuntu et installe apache
      CMD /usr/sbin/apache2ctl -D FOREGROUND
      COPY mes-sites/ /var/www/
-     COPY configuration/ /etc/apache2/sites-avaible/
+     COPY configuration/ /etc/apache2/sites-avaible/  //on copy les fichier se trouvant dans configuration sur le serveur
      sudo chmod -R 755 /var/www
      RUN sudo a2ensite wt14.ephec-ti.be.conf
      RUN sudo a2ensite b2b.ephec-ti.be.conf
@@ -30,6 +30,8 @@ pour la création de notre serveur web Apache nous avons utilisé un dockerfile
 ***
 ## Configuration Apache
 
+fichier a placer dans le dossier configuration 
+
 ### serveur WWW.wt14.ephec-ti.be
 
     <VirtualHost *:80>
@@ -44,13 +46,42 @@ pour la création de notre serveur web Apache nous avons utilisé un dockerfile
 ### Serveur b2b.wt14.ephec-ti.be
 
     <VirtualHost *:80>
-         ServerAdmin Scuflaire.Thomas@live.be
-         ServerName wt14.ephec-ti.be
-         ServerAlias www.wt14.ephec-ti.be
-         DocumentRoot /var/www/wt14.ephec-ti.be/public_html
+         ServerAdmin Scuflaire.Thomas@live.be //adresse mail du server admin
+         ServerName wt14.ephec-ti.be  // nom du serveur
+         ServerAlias www.wt14.ephec-ti.be //
+          DocumentRoot /var/www/wt14.ephec-ti.be/public_html
          ErrorLog ${APACHE_LOG_DIR}/error.log
          CustomLog ${APACHE_LOG_DIR}/access.log combined
     </VirtualHost>
+
+
+## page web
+
+les page web sont à placer dans le dossier mes-sites dans un dossier public_html se situant dan un dossier portant le nom du servername du site
+
+### page index.html du site www.wt14.ephec-ti.be
+     
+     <html>
+	    <head>
+		    <title> Accueil </title>
+	    </head>
+	    <body>
+		     <h1> Vous êtes sur le site www.wt14.ephec-ti.be </h1>
+		     <p> ce site fonctionne est hébergé sur un serveur apache 2 </p>
+	    </body>
+     </html>
+
+
+### page index.html du site b2b.wt14.ephec-ti.be
+      <html>
+	    <head>
+		    <title> Accueil </title>
+	    </head>
+	    <body>
+		     <h1> Vous êtes sur le site b2b.wt14.ephec-ti.be </h1>
+		     <p> ce site fonctionne est hébergé sur un serveur apache 2 </p>
+	    </body>
+     </html>
 
 
 
